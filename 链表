@@ -1,0 +1,148 @@
+以下为链表的各种操作，以及相关的性质，还有王道课后习题的代码重现，其中包括通解以及最优解
+单链表节点类型定义
+typedef struct LNode{
+ElemType data;
+struct LNode *Next;
+}LNode,*LinkList//前者代表结点类型，后者代表结点指针类型代表链表，前者：struct LNode,后者：struct LNode*
+单链表的初始化
+bool InitList(LinkList &L){
+L = (LNode*)malloc(sizeof(LNode));
+L -> next = NULL;
+return true;
+}
+bool InitList(LinkList &L){
+L = NULL;
+return true;
+}
+求表长
+int length(LinkList L){
+int len = 0;
+LNode *p = L;
+while(p -> Next != NuLL){
+p = p -> Next;
+len++;
+}
+return len;
+}
+按序号查找结点
+LNode*GetElem(LinkList L,int i){
+LNode *p = L;
+int j = 0;
+while(p != NULL && j <= i){
+p = p -> next;
+j++;
+}
+return p;
+}
+按值查找结点
+LNode*LocalElem(LinkList L,ElemType e){
+LNode *p = L -> next;
+while(p != NULL && L -> data != e){
+p = p -> next;
+return p;
+}
+}
+插入结点操作
+bool ListInsert(LinkList L,ElemType e,int i){
+LNode *p = L;
+int j = 0;
+while(p != NULL && j < i-1){
+p = p -> next;
+j++;
+}
+if(p == NULL){
+return false;
+}
+LNode*s = (LNode*)malloc(sizeof(LNode));
+s -> data = e;
+s -> next = p -> next;
+p -> next = s;
+return true;
+}
+前插操作
+s -> next = p -> next;
+p -> next = s;
+temp = p -> data;
+p -> next = s -> next;
+s -> next = temp;
+删除结点操作
+bool ListDel(LinkList L,ElemType e,int i){
+LNode *p = L;
+int j = 0;
+while(p -> next != NULL && j < i-1){
+p = p -> next;
+j++;
+}
+if(p -> Next = NULL && j > i - 1){
+return false;
+}
+LNode *q = p -> next;
+e = q -> data;
+p -> next = q -> next;
+free(q);
+return true;
+}
+删除给定结点*p
+LNode *q = p -> next;
+p -> data = p -> next -> data;
+p -> next = q -> next;
+free(q);
+采用头插法建立单链表
+LinkList List_HeadInsert(LinkList &L){
+LNode *s,int x;
+L = (LNode*)malloc(sizeof(LNode));
+L -> next = NULL;
+scanf("%d",&x);
+while(x != 999){
+s = (LNode*)malloc(sizeof(LNode));
+s -> data = x;
+s -> next = L -> next;
+L -> next = s;
+scanf("%d",&x);
+}
+return L;
+}
+若单链表不带头结点
+LinkList_HeadInsert(LinkList &L){
+LNode *s,int x;
+L = NULL;
+scanf("%d",&x);
+while(x != 999){
+s = (LNode*)malloc(sizeof(LNode));
+s -> data = x;
+L = s -> next;
+L = s;
+scanf("%d",&x);
+}
+return L;
+}
+采用尾插法建立单链表
+LinkList List_TailInseert(LinkList &L){
+L = (LNode*)malloc(sizeof(LNode));
+int x;
+LNode *s,*r = L;
+scanf("%d",&x);
+while(x != 999){
+s = (LNode*)malloc(sizeof(LNode));
+s -> data = x;
+r -> next = s;//r -> next = s -> data会报错，因为前者是指针类型 而后者是数据，等于把数据值当做地址塞进指针里，一访问就是野指针崩溃
+r = s;
+scanf("%d",&x);
+}
+r -> next = NULL;
+return L;
+}
+双链表
+typedef struct DNode{
+ElemType data;
+struct DNode *prior,*next;
+}DNode,*DLinklist;
+双链表的插入操作
+s -> next = p -> next;
+p -> next -> prior = s;
+s -> prior = p;
+p -> next = s;
+双链表的删除操作
+p -> next = q -> next;
+q -> next -> prior = p;
+free(q);
