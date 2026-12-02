@@ -1,0 +1,120 @@
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv){
+    cout << "Hello, World!";
+    return 0;
+  }
+//链表相关算法
+void Del_x(LinkList &L,ElemType x){
+ LNode *p = L -> next,*pre = L,*q;
+ while(p != NULL){
+     if(p -> data == x){
+         q = p;
+         p = p -> next;
+         pre -> next = p;
+         free(q);#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv){
+    cout << "Hello, World!";
+    return 0;
+  }
+//链表相关算法
+void Del_x(LinkList &L,ElemType x){
+ LNode *p = L -> next,*pre = L,*q;
+ while(p != NULL){
+     if(p -> data == x){
+         q = p;
+         p = p -> next;
+         pre -> next = p;
+         free(q);
+     }else{
+         pre = p;
+         p -> next = p;
+     }
+ }   
+}
+尾插法
+pre的作用：pre指针始终指向p的前一个结点
+void Del_x(LinkList &L,ElemType x){
+    LNode *p = L -> next,*r = L,*q;
+    while(p != NULL){
+        if(p -> data != x){
+            r -> next = p;
+            r = p;
+            p = p -> next;//p去检查下一个结点
+        }else{
+           q = p;
+           p = p -> next; 
+           free(q);
+        }
+        r -> next = NULL;
+    }
+}
+void Del_Min(LinkList &L){
+    LNode *pre = L,*p = pre -> next;
+    LNode *minpre =pre ,*minp = p;
+    while(p -> data != NULL){
+        if(p -> data < minp -> data){
+            minp = p;
+            minpre = pre;
+        }
+        pre = p;
+        p = p -> next;
+    } 
+    minpre -> next = minp -> next;
+    free(minp);
+    return L;
+}
+如果不带头结点的话
+void Del_min(LinkList &L){
+    if(L == NULL){
+        return L;//空表直接返回
+    }
+    LNode *p = L -> next;
+    LNode *pre = L;
+    LNode *minpre = pre;
+    LNode *minp = p;
+    while(p != NULL){
+        if(p -> data < minp -> data){
+            minpre = pre;
+            minp = p;
+        }
+        pre = p;
+        p = p -> next;
+    }
+    if(minpre == NULL){//最小值结点为首元结点无前驱，将头指针更新,L本生就是那个要被删掉的节点，如果删了的话，L就成了悬空指针，链表直接丢失
+        L = minpre -> next;
+    }else{
+        minpre -> next = minp -> next;
+        free(minp);
+    }
+    return L;
+}
+带头节点单链表就地逆置
+LinkList_Reserve_l(LinkList &L){
+LNode *p,*r;
+p = L -> next;
+L -> next = NULL;
+while(p != NULL){
+r = p -> next;
+p -> next = L -> next;
+L -> next = p;
+p = r;
+}
+return L;
+}
+}
+就地让链表原地掉头
+LinkList_Resever_l(LinkList &L){
+LNode *p,*r,*pre;
+L -> next = NULL;
+while(p != NULL){
+pre = p;
+p = r;
+r = r -> next;
+p -> next = pre;
+}
+ L -> next  = p;
+}
